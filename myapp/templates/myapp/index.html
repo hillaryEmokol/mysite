@@ -6,15 +6,14 @@
   {%for item in item_list%}
   <div class="m-20 flex   w-1/2">
     <img class="w-64 rounded-lg"  src="{{item.item_image}}" alt="">
-    <div class="mx-16">
+    <div class="mx-16 space-y-5 mt-5">
       <div class="font-bold"> {{item.item_name}}</div>
-      <div>{{item.item_desc}} </div>
-       <div class="font-bold text-green-500">{{item.item_price}}</div>
-       
-    </div>
-    <div >
+         <div class="font-bold text-green-500">{{item.item_price}}UGX</div>
+          <div >
         <a  class="bg-red-500 font-bold text-white px-4 py-2 rounded-lg"href = "{% url 'detail' item.id %}">View Details</a>
        </div> 
+    </div>
+ 
   </div>
   {% endfor %}
 </div>
