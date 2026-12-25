@@ -1,0 +1,17 @@
+{% extends 'myapp/base.html' %}
+
+{% block body%}
+<div>
+    <div class=" font-bold text-green-500 text-4xl  text-center">
+     FOOD APP FORM
+    </div>
+        <div>
+            
+<form  method="POST">
+    {% csrf_token %}
+    {{form}}
+ <div><button type = "submit">save</button></div>
+</form>
+        </div>
+</div>
+{% endblock %}

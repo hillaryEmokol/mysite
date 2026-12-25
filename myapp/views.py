@@ -1,7 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from .models import Item
-
+from .form import ItemForm
 # Create your views here.
 def index(request):
     #getting data from the database
@@ -13,8 +13,17 @@ def index(request):
     }
     return render(request, "myapp/index.html",context)
 
-def item(request):
-    return HttpResponse("this is my items views")
+def item_form(request):
+    form = ItemForm(request.POST or None)
+    if (request.method == "POST"):
+        if(form.is_valid()):
+            form.save()
+            return redirect('myapp:index')
+    context= {
+        'form': form
+    }
+
+    return render(request, "myapp/item-form.html", context)
 
 def details(request, id):
     #getting item from the database
@@ -25,3 +34,25 @@ def details(request, id):
             'item': item
         }
     return render(request, "myapp/detail.html",context)
+
+def update_item(request,id):
+    item = Item.objects.get(id =id)
+    form = ItemForm(request.POST or None, instance = item)
+    if form.is_valid():
+        form.save()
+        return redirect('myapp:index')
+    context = {
+        'form': form
+    }
+    return render(request, 'myapp/item-form.html', context)
+
+def delete_item(request, id):
+    item = Item.objects.get(id =id)
+    form = ItemForm(request.POST or None, instance = item)
+    if request.method == 'POST':
+        item.delete()
+        return redirect('myapp:index')
+    context = {
+        'form': form
+    }
+    return render(request, 'myapp/delete.html',context)

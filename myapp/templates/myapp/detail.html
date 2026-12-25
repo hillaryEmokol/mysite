@@ -10,8 +10,8 @@
     <div>{{item.item_desc}}</div>
     <div class = "font-bold text-green-500">{{item.item_price}} <i>Ush</i></div>
     <div class="flex space-x-5">
-        <div class=" bg-orange-500 p-5 rounded-sm font-bold text-white"><a href="">Edit</a></div>
-    <div class=" bg-red-500 p-5 rounded-sm font-bold text-white" ><a href="">Delete</a></div>
+        <div class=" bg-orange-500 p-5 rounded-sm font-bold text-white"><a href="{% url 'myapp:update' item.id %}">Edit</a></div>
+    <div class=" bg-red-500 p-5 rounded-sm font-bold text-white" ><a href="{% url 'myapp:delete' item.id %}">Delete</a></div>
     </div>
     
 </div>
